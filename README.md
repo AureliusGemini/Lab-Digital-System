@@ -1,12 +1,12 @@
 # Digital System Lab — Clean VHDL & Nexys-A7 Sources
 
-Lightweight fork of [Binus-Computer-Engineering-Laboratory/Digital-System](https://github.com/Binus-Computer-Engineering-Laboratory/Digital-System) stripped of heavy Vivado project/cache folders (`.cache`, `.runs`, `.sim`, `.xpr`). Only the essential VHDL source files (`*.srcs/sources_1/new/`) and Nexys-A7 pin constraints (`*.srcs/constrs_1/new/`) are kept so you can clone or download in seconds.
+Lightweight fork of [Binus-Computer-Engineering-Laboratory/Digital-System](https://github.com/Binus-Computer-Engineering-Laboratory/Digital-System) for the **CPEN6265010 — Digital System** course. All heavy Vivado project and cache folders (`.cache`, `.runs`, `.sim`, `.xpr`) have been removed, keeping only the VHDL design sources (`*.srcs/sources_1/new/`) and Digilent Nexys-A7 pin constraints (`*.srcs/constrs_1/new/`).
 
 ---
 
-## Quick Start in Vivado (For Juniors)
+## Quick Start in Vivado
 
-Because `.xpr` and cache files are removed, follow these 4 steps to run any chapter on your **Digilent Nexys-A7-100T** (`xc7a100tcsg324-1`):
+To synthesize and program any lab module onto the **Digilent Nexys-A7-100T** (`xc7a100tcsg324-1`):
 
 1. Open **Vivado** → **Create Project** → **RTL Project** (check *"Do not specify sources at this time"*).
 2. Under **Default Part**, select **`xc7a100tcsg324-1`** (or **Boards** → **Nexys A7-100T**).
@@ -15,15 +15,15 @@ Because `.xpr` and cache files are removed, follow these 4 steps to run any chap
    - **Add or create constraints:** Select `pinDefinition.xdc` from `Chapter_X/.../constrs_1/new/`.
 4. Click **Generate Bitstream**, open **Hardware Manager** → **Auto Connect**, and **Program Device**.
 
-> **Multi-file chapters:** In Chapters 5, 8, and 9, make sure the top-level module (listed in the table below) is bolded as the **Top Module** in the Sources panel before synthesizing.
+> **Multi-file chapters:** In Chapters 5, 8, and 9, verify that the top-level entity (listed in the table below) is bolded as the **Top Module** in the Sources panel before running synthesis.
 
 ---
 
 ## Lab Modules Index (Chapters 1–9)
 
-| Week / Chapter | Folder | Top-Level Entity | What It Does |
+| Chapter | Folder | Top-Level Entity | Description |
 | :--- | :--- | :--- | :--- |
-| **Ch. 1** | `Chapter_1_Intro_to_FPGA` | `Intro_to_Fpga` | Basic `NOT`, `AND`, `OR` gates mapped to switches & LEDs |
+| **Ch. 1** | `Chapter_1_Intro_to_FPGA` | `Intro_to_Fpga` | Basic `NOT`, `AND`, `OR` gates mapped to slide switches & LEDs |
 | **Ch. 2** | `Chapter_2_Simple_Gate` | `Simple_Gate` | Basic combinational logic gates |
 | **Ch. 2** | `Chapter_2_Simple_Boolean_Algebra` | `Simple_Boolean_Algebra` | 4-input (`A`–`D`) boolean expressions driving 5 LEDs (`Out1`–`Out5`) |
 | **Ch. 3** | `Chapter_3_Decoder` | `Decoder` | 3-to-8 binary decoder (`input[2:0]` → `output[7:0]`) |
@@ -34,11 +34,11 @@ Because `.xpr` and cache files are removed, follow these 4 steps to run any chap
 | **Ch. 4** | `Chapter_4_Full_Subtractor` | `Full_Subtractor` | Structural 1-bit full subtractor (2 half subtractors + OR gate) |
 | **Ch. 5** | `Chapter_5_Two_Bit_Multiplier` | `Two_Bit_Multiplier` | 2×2-bit unsigned binary multiplier |
 | **Ch. 5** | `Chapter_5_Four_Bit_Multiplier` | `Four_bit_Multiplier` | 4×4-bit array multiplier (8 full adders + 4 half adders) |
-| **Ch. 6** | `Chapter_6_Four_bit_Counter` | `Four_bit_Counter` | 4-bit async-reset up-counter (`0`–`15`) |
+| **Ch. 6** | `Chapter_6_Four_bit_Counter` | `Four_bit_Counter` | 4-bit asynchronous-reset up-counter (`0`–`15`) |
 | **Ch. 6** | `Chapter_6_Mod_Six_Counter` | `Mod_Six_Counter` | Modulo-6 counter (`0`–`5`) |
-| **Ch. 7** | `Chapter_7_Clock_and_Timing` | `Clock_and_Timing` | Divides `100 MHz` board clock (`E3`) down to `1 Hz` (`count = 49,999,999`) |
+| **Ch. 7** | `Chapter_7_Clock_and_Timing` | `Clock_and_Timing` | Divides `100 MHz` system clock (`E3`) down to `1 Hz` (`count = 49,999,999`) |
 | **Ch. 8** | `Chapter_8_Seven_Segment_Decoder` | `Seven_Segment_Decoder` | Active-low hex-to-7-segment decoder (`0`–`F`) |
-| **Ch. 8** | `Chapter_8_Manual_Counter_Seven_Segment` | `Manual_Counter_Seven_Segment` | Switch-clocked 4-bit counter on a single 7-segment digit |
+| **Ch. 8** | `Chapter_8_Manual_Counter_Seven_Segment` | `Manual_Counter_Seven_Segment` | Switch-clocked 4-bit counter driving a single 7-segment digit |
 | **Ch. 8** | `Chapter_8_Counter_Seven_Segment` | `Counter_Seven_Segment` | Auto-incrementing 1 Hz counter displayed on 7-segment |
 | **Ch. 9** | `Chapter_9_Simple_ASIC` | `Simple_ASIC` | 1 kHz multiplexed 8-digit 7-segment scanner (Mod-8 + 8-bit ring counter) |
 
@@ -59,7 +59,7 @@ Common board pins used across the lab `.xdc` files (`IOSTANDARD LVCMOS33`):
 
 ---
 
-## Common Lab Pitfalls
+## Implementation Notes
 
-- **Switch-as-Clock Bounce (Ch. 6 & Ch. 8 Manual):** Those chapters wire switch `J15` directly to `Clk` using `CLOCK_DEDICATED_ROUTE FALSE`. Physical switches bounce, so flipping `J15` once may skip numbers—that is normal for those specific exercises. For your Final Project, always clock sequential logic with `E3` (`100 MHz`).
-- **Active-Low 7-Segment:** Both cathodes (`Seg`) and digit anodes (`comA`) turn **ON** with `'0'` and **OFF** with `'1'`.
+- **Switch-as-Clock Bounce (Ch. 6 & Ch. 8 Manual):** Those exercises wire slide switch `J15` directly to `Clk` using `CLOCK_DEDICATED_ROUTE FALSE`. Physical switches bounce and may skip counts—for synchronous projects, always clock flip-flops with `E3` (`100 MHz`).
+- **Active-Low 7-Segment:** Both cathodes (`Seg`) and digit anodes (`comA`) illuminate on `'0'` and turn off on `'1'`.
